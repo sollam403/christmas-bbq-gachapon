@@ -796,14 +796,6 @@
       <span class="hero-emoji">🎁</span>
     </div>
     <div class="top-controls">
-      <button id="bgm-toggle-btn" class="icon-btn" type="button" aria-label="切換聖誕背景音樂">
-        <span id="bgm-icon">🎵</span>
-        <span id="bgm-label">聖誕歌開</span>
-      </button>
-      <button id="sound-toggle-btn" class="icon-btn" type="button" aria-label="切換音效">
-        <span id="sound-icon">🔊</span>
-        <span id="sound-label">音效開</span>
-      </button>
       <button id="reset-btn" class="icon-btn" type="button">
         <span>🔄</span>
         <span>重新設定</span>
@@ -1150,20 +1142,33 @@
       });
 
       // ==========================================
-      // 2. Web Audio API Cute Sound Synthesizer
+      // 2. Web Audio API Cute Sound Synthesizer (Always ON)
       // ==========================================
       let audioCtx = null;
-      let isMuted = false;
+      let masterGain = null;
       let audioUnlocked = false;
+      let gameStarted = false;
 
       function getAudioContext() {
         if (!audioCtx) {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (AudioContextClass) {
             audioCtx = new AudioContextClass();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.9, audioCtx.currentTime);
+            masterGain.connect(audioCtx.destination);
+            audioCtx.addEventListener('statechange', () => {
+              if (audioCtx.state === 'running' && gameStarted && bgmTimerId === null) {
+                startBgm();
+              }
+            });
           }
         }
         return audioCtx;
+      }
+
+      function getAudioDest(ctx) {
+        return masterGain || ctx.destination;
       }
 
       function unlockAudio() {
@@ -1171,7 +1176,11 @@
         if (!ctx) return;
 
         if (ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
+          ctx.resume().then(() => {
+            if (gameStarted && bgmTimerId === null) {
+              startBgm();
+            }
+          }).catch(() => {});
         }
 
         if (!audioUnlocked) {
@@ -1179,7 +1188,7 @@
             const buffer = ctx.createBuffer(1, 1, 22050);
             const source = ctx.createBufferSource();
             source.buffer = buffer;
-            source.connect(ctx.destination);
+            source.connect(getAudioDest(ctx));
             source.start(0);
             audioUnlocked = true;
           } catch (e) {
@@ -1188,12 +1197,11 @@
         }
       }
 
-      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
-        document.addEventListener(evt, unlockAudio, { passive: true });
+      ['click', 'touchend', 'keydown'].forEach((evt) => {
+        document.addEventListener(evt, unlockAudio, { capture: true });
       });
 
       function ensureAudioAndRun(fn) {
-        if (isMuted) return;
         const ctx = getAudioContext();
         if (!ctx) return;
         if (ctx.state === 'suspended') {
@@ -1213,7 +1221,7 @@
         gain.gain.linearRampToValueAtTime(volume, now + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(getAudioDest(ctx));
         osc.start(now);
         osc.stop(now + duration + 0.03);
       }
@@ -1249,7 +1257,7 @@
 
         noiseSrc.connect(filter);
         filter.connect(noiseGain);
-        noiseGain.connect(ctx.destination);
+        noiseGain.connect(getAudioDest(ctx));
         noiseSrc.start(now);
 
         // 2. Mechanical gear tooth clack body
@@ -1261,7 +1269,7 @@
         oscGain.gain.setValueAtTime(volume * 0.75, now);
         oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
         osc.connect(oscGain);
-        oscGain.connect(ctx.destination);
+        oscGain.connect(getAudioDest(ctx));
         osc.start(now);
         osc.stop(now + 0.055);
       }
@@ -1290,7 +1298,7 @@
           gain.gain.linearRampToValueAtTime(0.32, now + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
           osc.connect(gain);
-          gain.connect(ctx.destination);
+          gain.connect(getAudioDest(ctx));
           osc.start(now);
           osc.stop(now + 0.36);
         });
@@ -1319,7 +1327,6 @@
       // ==========================================
       // 2b. Christmas Background Music (3-Song Music Box Medley)
       // ==========================================
-      let isBgmOn = true;
       let bgmTimerId = null;
       let bgmSongIndex = 0;
       let bgmNoteIndex = 0;
@@ -1407,10 +1414,10 @@
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, when);
           gain.gain.setValueAtTime(0.001, when);
-          gain.gain.linearRampToValueAtTime(0.11, when + 0.018);
+          gain.gain.linearRampToValueAtTime(0.12, when + 0.018);
           gain.gain.exponentialRampToValueAtTime(0.001, when + Math.min(dur * 0.92, 0.55));
           osc.connect(gain);
-          gain.connect(ctx.destination);
+          gain.connect(getAudioDest(ctx));
           osc.start(when);
           osc.stop(when + Math.min(dur, 0.6));
         }
@@ -1422,19 +1429,22 @@
           bassOsc.type = 'triangle';
           bassOsc.frequency.setValueAtTime(bassFreq, when);
           bassGain.gain.setValueAtTime(0.001, when);
-          bassGain.gain.linearRampToValueAtTime(0.055, when + 0.03);
+          bassGain.gain.linearRampToValueAtTime(0.06, when + 0.03);
           bassGain.gain.exponentialRampToValueAtTime(0.001, when + 0.45);
           bassOsc.connect(bassGain);
-          bassGain.connect(ctx.destination);
+          bassGain.connect(getAudioDest(ctx));
           bassOsc.start(when);
           bassOsc.stop(when + 0.48);
         }
       }
 
       function bgmSchedulerTick() {
-        if (!isBgmOn || isMuted) return;
         const ctx = getAudioContext();
         if (!ctx || ctx.state !== 'running') return;
+
+        if (bgmNextNoteTime < ctx.currentTime) {
+          bgmNextNoteTime = ctx.currentTime + 0.05;
+        }
 
         while (bgmNextNoteTime < ctx.currentTime + 0.25) {
           const song = BGM_PLAYLIST[bgmSongIndex];
@@ -1451,19 +1461,13 @@
       }
 
       function startBgm() {
-        if (!isBgmOn || isMuted || bgmTimerId !== null) return;
+        gameStarted = true;
+        if (bgmTimerId !== null) return;
         ensureAudioAndRun((ctx) => {
-          if (!isBgmOn || isMuted || bgmTimerId !== null) return;
+          if (bgmTimerId !== null) return;
           bgmNextNoteTime = ctx.currentTime + 0.06;
           bgmTimerId = setInterval(bgmSchedulerTick, 80);
         });
-      }
-
-      function stopBgm() {
-        if (bgmTimerId !== null) {
-          clearInterval(bgmTimerId);
-          bgmTimerId = null;
-        }
       }
 
       // ==========================================
@@ -1504,13 +1508,6 @@
       const revealedNumberText = document.getElementById('revealed-number-text');
       const revealSubtext = document.getElementById('reveal-subtext');
       const closeRevealBtn = document.getElementById('close-reveal-btn');
-
-      const bgmToggleBtn = document.getElementById('bgm-toggle-btn');
-      const bgmIcon = document.getElementById('bgm-icon');
-      const bgmLabel = document.getElementById('bgm-label');
-      const soundToggleBtn = document.getElementById('sound-toggle-btn');
-      const soundIcon = document.getElementById('sound-icon');
-      const soundLabel = document.getElementById('sound-label');
 
       const resetBtn = document.getElementById('reset-btn');
       const confirmResetModal = document.getElementById('confirm-reset-modal');
@@ -1709,36 +1706,6 @@
         revealModal.classList.remove('active');
         if (remainingPool.length === 0) {
           setTimeout(playAllDoneJingle, 150);
-        }
-      });
-
-      // BGM Toggle
-      bgmToggleBtn.addEventListener('click', () => {
-        unlockAudio();
-        isBgmOn = !isBgmOn;
-        bgmIcon.textContent = isBgmOn ? '🎵' : '🔕';
-        bgmLabel.textContent = isBgmOn ? '聖誕歌開' : '聖誕歌關';
-        playClickSound();
-        if (isBgmOn && !isMuted) {
-          startBgm();
-        } else {
-          stopBgm();
-        }
-      });
-
-      // Sound Toggle
-      soundToggleBtn.addEventListener('click', () => {
-        unlockAudio();
-        isMuted = !isMuted;
-        soundIcon.textContent = isMuted ? '🔇' : '🔊';
-        soundLabel.textContent = isMuted ? '已靜音' : '音效開';
-        if (isMuted) {
-          stopBgm();
-        } else {
-          playClickSound();
-          if (isBgmOn) {
-            startBgm();
-          }
         }
       });
 
