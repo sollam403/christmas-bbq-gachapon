@@ -1347,50 +1347,103 @@
       }
 
       // ==========================================
-      // 2b. Christmas Background Music (Jingle Bells Music Box)
+      // 2b. Christmas Background Music (3-Song Music Box Medley)
       // ==========================================
       let isBgmOn = true;
       let bgmTimerId = null;
+      let bgmSongIndex = 0;
       let bgmNoteIndex = 0;
       let bgmNextNoteTime = 0;
 
-      // [freq, beats, bassFreq] — Jingle Bells Chorus (C Major)
-      const BEAT_SEC = 0.32;
-      const JINGLE_BELLS = [
-        [659.25, 1, 261.63], [659.25, 1, 0], [659.25, 2, 196.00],
-        [659.25, 1, 261.63], [659.25, 1, 0], [659.25, 2, 196.00],
-        [659.25, 1, 261.63], [783.99, 1, 0], [523.25, 1.5, 261.63], [587.33, 0.5, 0],
-        [659.25, 4, 261.63],
+      // Note frequencies (Hz)
+      const N = {
+        G3: 196.00, A3: 220.00, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+        G4: 392.00, A4: 440.00, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77, C6: 1046.50
+      };
 
-        [698.46, 1, 174.61], [698.46, 1, 0], [698.46, 1.5, 174.61], [698.46, 0.5, 0],
-        [698.46, 1, 261.63], [659.25, 1, 0], [659.25, 1, 261.63], [659.25, 0.5, 0], [659.25, 0.5, 0],
-        [659.25, 1, 196.00], [587.33, 1, 0], [587.33, 1, 196.00], [659.25, 1, 0],
-        [587.33, 2, 196.00], [783.99, 2, 196.00],
+      const BGM_PLAYLIST = [
+        {
+          name: 'Jingle Bells',
+          beatSec: 0.32,
+          notes: [
+            [N.E5, 1, N.C4], [N.E5, 1, 0], [N.E5, 2, N.G3],
+            [N.E5, 1, N.C4], [N.E5, 1, 0], [N.E5, 2, N.G3],
+            [N.E5, 1, N.C4], [N.G5, 1, 0], [N.C5, 1.5, N.C4], [N.D5, 0.5, 0],
+            [N.E5, 4, N.C4],
 
-        [659.25, 1, 261.63], [659.25, 1, 0], [659.25, 2, 196.00],
-        [659.25, 1, 261.63], [659.25, 1, 0], [659.25, 2, 196.00],
-        [659.25, 1, 261.63], [783.99, 1, 0], [523.25, 1.5, 261.63], [587.33, 0.5, 0],
-        [659.25, 4, 261.63],
+            [N.F5, 1, N.F4], [N.F5, 1, 0], [N.F5, 1.5, N.F4], [N.F5, 0.5, 0],
+            [N.F5, 1, N.C4], [N.E5, 1, 0], [N.E5, 1, N.C4], [N.E5, 0.5, 0], [N.E5, 0.5, 0],
+            [N.E5, 1, N.G3], [N.D5, 1, 0], [N.D5, 1, N.G3], [N.E5, 1, 0],
+            [N.D5, 2, N.G3], [N.G5, 2, N.G3],
 
-        [698.46, 1, 174.61], [698.46, 1, 0], [698.46, 1.5, 174.61], [698.46, 0.5, 0],
-        [698.46, 1, 261.63], [659.25, 1, 0], [659.25, 1, 261.63], [659.25, 0.5, 0], [659.25, 0.5, 0],
-        [783.99, 1, 196.00], [783.99, 1, 0], [698.46, 1, 196.00], [587.33, 1, 0],
-        [523.25, 4, 261.63]
+            [N.E5, 1, N.C4], [N.E5, 1, 0], [N.E5, 2, N.G3],
+            [N.E5, 1, N.C4], [N.E5, 1, 0], [N.E5, 2, N.G3],
+            [N.E5, 1, N.C4], [N.G5, 1, 0], [N.C5, 1.5, N.C4], [N.D5, 0.5, 0],
+            [N.E5, 4, N.C4],
+
+            [N.F5, 1, N.F4], [N.F5, 1, 0], [N.F5, 1.5, N.F4], [N.F5, 0.5, 0],
+            [N.F5, 1, N.C4], [N.E5, 1, 0], [N.E5, 1, N.C4], [N.E5, 0.5, 0], [N.E5, 0.5, 0],
+            [N.G5, 1, N.G3], [N.G5, 1, 0], [N.F5, 1, N.G3], [N.D5, 1, 0],
+            [N.C5, 4, N.C4], [0, 1.5, 0]
+          ]
+        },
+        {
+          name: 'We Wish You a Merry Christmas',
+          beatSec: 0.34,
+          notes: [
+            [N.G4, 1, N.C4], [N.C5, 1, N.C4], [N.C5, 0.5, 0], [N.D5, 0.5, 0], [N.C5, 0.5, 0], [N.B4, 0.5, 0],
+            [N.A4, 1, N.F4], [N.A4, 1, 0],
+            [N.A4, 1, N.D4], [N.D5, 1, N.D4], [N.D5, 0.5, 0], [N.E5, 0.5, 0], [N.D5, 0.5, 0], [N.C5, 0.5, 0],
+            [N.B4, 1, N.G3], [N.G4, 1, 0],
+            [N.G4, 1, N.G3], [N.E5, 1, N.C4], [N.E5, 0.5, 0], [N.F5, 0.5, 0], [N.E5, 0.5, 0], [N.D5, 0.5, 0],
+            [N.C5, 1, N.A3], [N.A4, 1, 0],
+            [N.G4, 0.5, N.F4], [N.G4, 0.5, 0], [N.A4, 1, N.F4], [N.D5, 1, N.G3], [N.B4, 1, N.G3],
+            [N.C5, 3, N.C4], [0, 1.5, 0]
+          ]
+        },
+        {
+          name: 'Deck the Halls',
+          beatSec: 0.30,
+          notes: [
+            [N.G5, 1.5, N.C4], [N.F5, 0.5, 0], [N.E5, 1, N.C4], [N.D5, 1, 0],
+            [N.C5, 1, N.C4], [N.D5, 1, 0], [N.E5, 1, N.C4], [N.C5, 1, 0],
+            [N.D5, 0.5, N.G3], [N.E5, 0.5, 0], [N.F5, 0.5, 0], [N.D5, 0.5, 0], [N.E5, 1.5, N.C4], [N.D5, 0.5, 0],
+            [N.C5, 1, N.G3], [N.B4, 1, 0], [N.C5, 2, N.C4],
+
+            [N.G5, 1.5, N.C4], [N.F5, 0.5, 0], [N.E5, 1, N.C4], [N.D5, 1, 0],
+            [N.C5, 1, N.C4], [N.D5, 1, 0], [N.E5, 1, N.C4], [N.C5, 1, 0],
+            [N.D5, 0.5, N.G3], [N.E5, 0.5, 0], [N.F5, 0.5, 0], [N.D5, 0.5, 0], [N.E5, 1.5, N.C4], [N.D5, 0.5, 0],
+            [N.C5, 1, N.G3], [N.B4, 1, 0], [N.C5, 2, N.C4],
+
+            [N.D5, 1.5, N.G3], [N.E5, 0.5, 0], [N.F5, 1, N.G3], [N.D5, 1, 0],
+            [N.E5, 1.5, N.C4], [N.F5, 0.5, 0], [N.G5, 1, N.C4], [N.D5, 1, 0],
+            [N.E5, 0.5, N.C4], [N.F5, 0.5, 0], [N.G5, 1, N.C4], [N.A5, 0.5, N.F4], [N.B5, 0.5, 0],
+            [N.C6, 1, N.C4], [N.B5, 1, N.G3], [N.A5, 1, N.D4], [N.G5, 2, N.G3],
+
+            [N.G5, 1.5, N.C4], [N.F5, 0.5, 0], [N.E5, 1, N.C4], [N.D5, 1, 0],
+            [N.C5, 1, N.C4], [N.D5, 1, 0], [N.E5, 1, N.C4], [N.C5, 1, 0],
+            [N.A5, 0.5, N.F4], [N.A5, 0.5, 0], [N.A5, 0.5, 0], [N.A5, 0.5, 0], [N.G5, 1.5, N.C4], [N.F5, 0.5, 0],
+            [N.E5, 1, N.G3], [N.D5, 1, 0], [N.C5, 3, N.C4], [0, 1.5, 0]
+          ]
+        }
       ];
 
       function scheduleBgmNote(ctx, freq, when, dur, bassFreq) {
-        // Music-box bell melody
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, when);
-        gain.gain.setValueAtTime(0.001, when);
-        gain.gain.linearRampToValueAtTime(0.11, when + 0.018);
-        gain.gain.exponentialRampToValueAtTime(0.001, when + Math.min(dur * 0.92, 0.55));
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(when);
-        osc.stop(when + Math.min(dur, 0.6));
+        if (freq > 0) {
+          // Music-box bell melody
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, when);
+          gain.gain.setValueAtTime(0.001, when);
+          gain.gain.linearRampToValueAtTime(0.11, when + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.001, when + Math.min(dur * 0.92, 0.55));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(when);
+          osc.stop(when + Math.min(dur, 0.6));
+        }
 
         // Soft warm accompaniment bass
         if (bassFreq > 0) {
@@ -1414,11 +1467,16 @@
         if (!ctx || ctx.state !== 'running') return;
 
         while (bgmNextNoteTime < ctx.currentTime + 0.25) {
-          const [freq, beats, bassFreq] = JINGLE_BELLS[bgmNoteIndex];
-          const dur = beats * BEAT_SEC;
+          const song = BGM_PLAYLIST[bgmSongIndex];
+          const [freq, beats, bassFreq] = song.notes[bgmNoteIndex];
+          const dur = beats * song.beatSec;
           scheduleBgmNote(ctx, freq, bgmNextNoteTime, dur, bassFreq);
           bgmNextNoteTime += dur;
-          bgmNoteIndex = (bgmNoteIndex + 1) % JINGLE_BELLS.length;
+          bgmNoteIndex += 1;
+          if (bgmNoteIndex >= song.notes.length) {
+            bgmNoteIndex = 0;
+            bgmSongIndex = (bgmSongIndex + 1) % BGM_PLAYLIST.length;
+          }
         }
       }
 
