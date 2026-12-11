@@ -54,88 +54,55 @@
       z-index: 1;
     }
 
-    /* Top Garland Decoration */
+    /* Top Garland Decoration — Title + Buttons on First Line */
     .garland-bar {
       position: relative;
       z-index: 2;
       width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 20px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 24px;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--cream);
-      border: var(--border-cute);
-      border-radius: 999px;
-      padding: 8px 18px;
-      box-shadow: 0 5px 0 var(--cocoa);
-      font-weight: 900;
-      font-size: 1.05rem;
-      letter-spacing: 0.02em;
-    }
-
-    /* Large Lovely Party Hero Title */
-    .hero-title-wrap {
-      position: relative;
-      z-index: 2;
-      max-width: 1120px;
-      margin: 2px auto 14px;
-      padding: 0 20px;
-      text-align: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .hero-title-card {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       background: linear-gradient(135deg, #fffdf9 0%, #fff1eb 100%);
-      border: 4px solid var(--cocoa);
+      border: var(--border-cute);
       border-radius: 999px;
-      padding: 12px 32px;
-      box-shadow: 0 7px 0 var(--cocoa), 0 14px 28px rgba(224, 67, 82, 0.14);
+      padding: 8px 22px;
+      box-shadow: 0 5px 0 var(--cocoa), 0 10px 20px rgba(224, 67, 82, 0.12);
     }
 
     .hero-title {
       font-family: 'Fredoka', 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang TC', sans-serif;
-      font-size: clamp(1.55rem, 3.6vw, 2.55rem);
+      font-size: clamp(1.2rem, 2.6vw, 1.85rem);
       font-weight: 900;
       line-height: 1.25;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--red-dark);
       text-shadow:
-        2px 2px 0 #fff,
-        -2px -2px 0 #fff,
-        2px -2px 0 #fff,
-        -2px 2px 0 #fff,
-        0 4px 0 rgba(90, 56, 46, 0.18);
+        1.5px 1.5px 0 #fff,
+        -1.5px -1.5px 0 #fff,
+        0 3px 0 rgba(90, 56, 46, 0.15);
     }
 
     .hero-emoji {
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-size: clamp(1.25rem, 2.4vw, 1.7rem);
       line-height: 1;
-    }
-
-    @media (max-width: 600px) {
-      .hero-title-card {
-        border-radius: 26px;
-        padding: 12px 18px;
-        gap: 8px;
-      }
     }
 
     .top-controls {
       display: flex;
       gap: 10px;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -146,7 +113,7 @@
       color: var(--cocoa);
       border: var(--border-cute);
       border-radius: 999px;
-      padding: 8px 15px;
+      padding: 9px 16px;
       font-family: inherit;
       font-weight: 800;
       font-size: 0.92rem;
@@ -165,24 +132,16 @@
       box-shadow: 0 1px 0 var(--cocoa);
     }
 
-    /* Main Layout */
+    /* Main Layout — Machine on top, Results underneath */
     .app-container {
       position: relative;
       z-index: 2;
-      max-width: 1120px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 8px 20px 44px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    @media (max-width: 880px) {
-      .app-container {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
     /* Gachapon Stage */
@@ -412,7 +371,7 @@
       box-shadow: var(--shadow-soft), 0 8px 0 rgba(90, 56, 46, 0.14);
       display: flex;
       flex-direction: column;
-      min-height: 440px;
+      min-height: 220px;
     }
 
     .history-header {
@@ -855,12 +814,12 @@
 <body>
   <canvas id="snow-canvas"></canvas>
 
-  <!-- Header -->
+  <!-- Header: Title + Controls aligned on first line -->
   <header class="garland-bar">
-    <div class="brand-pill">
-      <span>🎄</span>
-      <span>聖誕驚喜扭蛋機</span>
-      <span>🎁</span>
+    <div class="hero-title-card">
+      <span class="hero-emoji">🎄</span>
+      <h1 class="hero-title">約拿單團、那鴻團聖誕BBQ派對</h1>
+      <span class="hero-emoji">🎁</span>
     </div>
     <div class="top-controls">
       <button id="sound-toggle-btn" class="icon-btn" type="button" aria-label="切換音效">
@@ -873,15 +832,6 @@
       </button>
     </div>
   </header>
-
-  <!-- Large Lovely Party Title -->
-  <section class="hero-title-wrap" aria-label="派對標題">
-    <div class="hero-title-card">
-      <span class="hero-emoji">🎄</span>
-      <h1 class="hero-title">約拿單團、那鴻團聖誕BBQ派對</h1>
-      <span class="hero-emoji">🎁</span>
-    </div>
-  </section>
 
   <!-- Main Workspace -->
   <main class="app-container">
@@ -1230,80 +1180,120 @@
       // ==========================================
       let audioCtx = null;
       let isMuted = false;
+      let audioUnlocked = false;
 
-      function ensureAudio() {
+      function getAudioContext() {
         if (!audioCtx) {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (AudioContextClass) {
             audioCtx = new AudioContextClass();
           }
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume();
+        return audioCtx;
+      }
+
+      function unlockAudio() {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+
+        if (!audioUnlocked) {
+          try {
+            const buffer = ctx.createBuffer(1, 1, 22050);
+            const source = ctx.createBufferSource();
+            source.buffer = buffer;
+            source.connect(ctx.destination);
+            source.start(0);
+            audioUnlocked = true;
+          } catch (e) {
+            // Ignore unlock errors
+          }
         }
       }
 
-      function playTone(freq, duration, type = 'sine', startTimeOffset = 0, volume = 0.14) {
-        if (isMuted || !audioCtx) return;
-        const now = audioCtx.currentTime + startTimeOffset;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+        document.addEventListener(evt, unlockAudio, { passive: true });
+      });
+
+      function ensureAudioAndRun(fn) {
+        if (isMuted) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') {
+          ctx.resume().then(() => fn(ctx)).catch(() => {});
+        } else {
+          fn(ctx);
+        }
+      }
+
+      function scheduleTone(ctx, freq, duration, type = 'sine', startTimeOffset = 0, volume = 0.28) {
+        const now = ctx.currentTime + startTimeOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + duration + 0.02);
+        osc.stop(now + duration + 0.03);
       }
 
       function playClickSound() {
-        ensureAudio();
-        playTone(620, 0.06, 'triangle', 0, 0.1);
+        ensureAudioAndRun((ctx) => {
+          scheduleTone(ctx, 640, 0.07, 'triangle', 0, 0.22);
+        });
       }
 
       function playCrankSequence() {
-        ensureAudio();
-        [0, 0.16, 0.32, 0.48, 0.64, 0.80].forEach((t, idx) => {
-          playTone(300 + (idx % 2) * 90, 0.07, 'square', t, 0.05);
+        ensureAudioAndRun((ctx) => {
+          [0, 0.16, 0.32, 0.48, 0.64, 0.80].forEach((t, idx) => {
+            scheduleTone(ctx, 320 + (idx % 2) * 110, 0.08, 'square', t, 0.14);
+          });
         });
       }
 
       function playDropSound() {
-        ensureAudio();
-        if (isMuted || !audioCtx) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(220, now + 0.18);
-        osc.frequency.exponentialRampToValueAtTime(340, now + 0.28);
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.34);
+        ensureAudioAndRun((ctx) => {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(540, now);
+          osc.frequency.exponentialRampToValueAtTime(230, now + 0.18);
+          osc.frequency.exponentialRampToValueAtTime(360, now + 0.28);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.32, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        });
       }
 
       function playOpenChime() {
-        ensureAudio();
-        // Cute pop + C5-E5-G5-C6 bell chime
-        playTone(440, 0.08, 'triangle', 0, 0.12);
-        playTone(523.25, 0.24, 'sine', 0.08, 0.15);
-        playTone(659.25, 0.24, 'sine', 0.17, 0.15);
-        playTone(783.99, 0.28, 'sine', 0.26, 0.15);
-        playTone(1046.5, 0.48, 'triangle', 0.35, 0.16);
+        ensureAudioAndRun((ctx) => {
+          // Cute pop + C5-E5-G5-C6 bell chime
+          scheduleTone(ctx, 440, 0.09, 'triangle', 0, 0.24);
+          scheduleTone(ctx, 523.25, 0.26, 'sine', 0.08, 0.30);
+          scheduleTone(ctx, 659.25, 0.26, 'sine', 0.17, 0.30);
+          scheduleTone(ctx, 783.99, 0.30, 'sine', 0.26, 0.30);
+          scheduleTone(ctx, 1046.5, 0.52, 'triangle', 0.35, 0.32);
+        });
       }
 
       function playAllDoneJingle() {
-        ensureAudio();
-        const notes = [523.25, 659.25, 783.99, 659.25, 1046.5];
-        notes.forEach((n, i) => {
-          playTone(n, i === 4 ? 0.5 : 0.18, 'triangle', i * 0.13, 0.13);
+        ensureAudioAndRun((ctx) => {
+          const notes = [523.25, 659.25, 783.99, 659.25, 1046.5];
+          notes.forEach((n, i) => {
+            scheduleTone(ctx, n, i === 4 ? 0.55 : 0.20, 'triangle', i * 0.13, 0.28);
+          });
         });
       }
 
@@ -1413,7 +1403,7 @@
       }
 
       startGameBtn.addEventListener('click', () => {
-        ensureAudio();
+        unlockAudio();
         const val = parseInt(totalInput.value, 10);
         if (isNaN(val) || val < 1 || val > 500) {
           setupError.textContent = '請輸入 1 至 500 之間嘅整數呀！';
