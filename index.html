@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 約拿單團、那鴻團聖誕BBQ派對 — 聖誕驚喜扭蛋抽獎機 🎁</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@700;800;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #fff6f2;
+      --bg-bottom: #ffe4e6;
+      --cocoa: #5a382e;
+      --cocoa-light: #8c6258;
+      --red-main: #ff5e6c;
+      --red-dark: #e04352;
+      --red-soft: #ffd6da;
+      --cream: #fffaf4;
+      --cream-dark: #f7eadc;
+      --mint: #5cc99b;
+      --mint-dark: #3da87c;
+      --gold: #ffd166;
+      --gold-dark: #f4b428;
+      --sky: #7cc6fe;
+      --lavender: #c7a4ff;
+      --shadow-soft: 0 14px 35px rgba(90, 56, 46, 0.12);
+      --border-cute: 3px solid var(--cocoa);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      color: var(--cocoa);
+      background: linear-gradient(170deg, var(--bg-top) 0%, #fff0ed 50%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Snowfall canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top Garland Decoration */
+    .garland-bar {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--cream);
+      border: var(--border-cute);
+      border-radius: 999px;
+      padding: 8px 18px;
+      box-shadow: 0 5px 0 var(--cocoa);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Large Lovely Party Hero Title */
+    .hero-title-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 2px auto 14px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .hero-title-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #fffdf9 0%, #fff1eb 100%);
+      border: 4px solid var(--cocoa);
+      border-radius: 999px;
+      padding: 12px 32px;
+      box-shadow: 0 7px 0 var(--cocoa), 0 14px 28px rgba(224, 67, 82, 0.14);
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang TC', sans-serif;
+      font-size: clamp(1.55rem, 3.6vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      color: var(--red-dark);
+      text-shadow:
+        2px 2px 0 #fff,
+        -2px -2px 0 #fff,
+        2px -2px 0 #fff,
+        -2px 2px 0 #fff,
+        0 4px 0 rgba(90, 56, 46, 0.18);
+    }
+
+    .hero-emoji {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1;
+    }
+
+    @media (max-width: 600px) {
+      .hero-title-card {
+        border-radius: 26px;
+        padding: 12px 18px;
+        gap: 8px;
+      }
+    }
+
+    .top-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cream);
+      color: var(--cocoa);
+      border: var(--border-cute);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--cocoa);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #fff3e0;
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--cocoa);
+    }
+
+    /* Main Layout */
+    .app-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 20px 44px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .app-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* Gachapon Stage */
+    .machine-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 250, 244, 0.72);
+      backdrop-filter: blur(8px);
+      border: var(--border-cute);
+      border-radius: 32px;
+      padding: 22px 20px 26px;
+      box-shadow: var(--shadow-soft), 0 8px 0 rgba(90, 56, 46, 0.14);
+      position: relative;
+    }
+
+    .status-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      border: var(--border-cute);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      box-shadow: 0 4px 0 var(--cocoa);
+      margin-bottom: 10px;
+    }
+
+    .machine-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      margin: 4px auto 12px;
+      user-select: none;
+    }
+
+    /* SVG Gachapon animations */
+    .machine-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .machine-wrapper.is-spinning .machine-body-group {
+      animation: machineWiggle 0.18s ease-in-out infinite alternate;
+      transform-origin: center 70%;
+    }
+
+    @keyframes machineWiggle {
+      0% { transform: rotate(-1.6deg) translateY(0); }
+      100% { transform: rotate(1.6deg) translateY(-2px); }
+    }
+
+    .crank-group {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .crank-group:hover {
+      filter: brightness(1.06);
+    }
+
+    .machine-wrapper.is-spinning .crank-group {
+      animation: crankSpin 0.55s linear infinite;
+    }
+
+    @keyframes crankSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .dome-capsule {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .machine-wrapper.is-spinning .dome-capsule:nth-child(odd) {
+      animation: capsuleBounceA 0.28s ease-in-out infinite alternate;
+    }
+
+    .machine-wrapper.is-spinning .dome-capsule:nth-child(even) {
+      animation: capsuleBounceB 0.24s ease-in-out infinite alternate;
+    }
+
+    @keyframes capsuleBounceA {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(4px, -10px) rotate(16deg); }
+    }
+
+    @keyframes capsuleBounceB {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-5px, -12px) rotate(-18deg); }
+    }
+
+    /* Dropped capsule inside chute */
+    .chute-capsule {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .machine-wrapper.has-dropped .chute-capsule {
+      animation: chuteDrop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes chuteDrop {
+      0% { opacity: 0; transform: translateY(-28px) scale(0.6) rotate(-20deg); }
+      70% { opacity: 1; transform: translateY(3px) scale(1.05) rotate(8deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    /* Spin CTA Button */
+    .spin-btn {
+      width: 100%;
+      max-width: 310px;
+      background: linear-gradient(180deg, #ff7582 0%, var(--red-main) 100%);
+      color: #fff;
+      border: var(--border-cute);
+      border-radius: 22px;
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 7px 0 var(--cocoa), 0 12px 24px rgba(224, 67, 82, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow: 0 9px 0 var(--cocoa), 0 16px 28px rgba(224, 67, 82, 0.34);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 var(--cocoa);
+    }
+
+    .spin-btn:disabled {
+      background: #d8c8c3;
+      color: #8b7670;
+      cursor: not-allowed;
+      box-shadow: 0 4px 0 var(--cocoa);
+    }
+
+    .helper-hint {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--cocoa-light);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* All Done Banner inside stage */
+    .all-done-banner {
+      display: none;
+      margin-top: 14px;
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(135deg, #fff5d6, #ffe3e8);
+      border: var(--border-cute);
+      border-radius: 20px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 5px 0 var(--cocoa);
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .all-done-banner.visible {
+      display: block;
+    }
+
+    .all-done-banner h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--red-dark);
+    }
+
+    .all-done-banner p {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .secondary-btn {
+      background: var(--mint);
+      color: #fff;
+      border: var(--border-cute);
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--cocoa);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .secondary-btn:hover {
+      background: var(--mint-dark);
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--cocoa);
+    }
+
+    /* History Wall Panel */
+    .history-panel {
+      background: var(--cream);
+      border: var(--border-cute);
+      border-radius: 32px;
+      padding: 22px;
+      box-shadow: var(--shadow-soft), 0 8px 0 rgba(90, 56, 46, 0.14);
+      display: flex;
+      flex-direction: column;
+      min-height: 440px;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .history-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-badge {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      border: 2px solid var(--cocoa);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--cream-dark);
+      border: 2.5px solid var(--cocoa);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint) 0%, var(--gold) 100%);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .history-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--cocoa-light);
+      padding: 32px 16px;
+      border: 2.5px dashed #d9c3b8;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .history-empty .empty-emoji {
+      font-size: 2.6rem;
+      margin-bottom: 8px;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 12px;
+      align-content: start;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 4px 4px 8px;
+    }
+
+    .history-card {
+      position: relative;
+      background: #fff;
+      border: 2.5px solid var(--cocoa);
+      border-radius: 18px;
+      padding: 10px 8px 9px;
+      text-align: center;
+      box-shadow: 0 4px 0 rgba(90, 56, 46, 0.15);
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .history-card.is-latest {
+      background: #fff9db;
+      box-shadow: 0 0 0 3px var(--gold), 0 4px 0 var(--cocoa);
+    }
+
+    .history-order {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--cocoa-light);
+      margin-bottom: 4px;
+    }
+
+    .history-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 50px;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 2px solid var(--cocoa);
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--cocoa);
+    }
+
+    .latest-tag {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      background: var(--red-main);
+      color: #fff;
+      border: 2px solid var(--cocoa);
+      border-radius: 999px;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 1px 6px;
+    }
+
+    /* Modals (Setup, Reveal, Confirm Reset) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(65, 38, 30, 0.52);
+      backdrop-filter: blur(5px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--cream);
+      border: 4px solid var(--cocoa);
+      border-radius: 32px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 12px 0 var(--cocoa), 0 24px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.active .modal-card {
+      transform: scale(1);
+    }
+
+    .setup-badge {
+      display: inline-block;
+      background: var(--red-soft);
+      color: var(--red-dark);
+      border: 2px solid var(--cocoa);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .modal-card h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.96rem;
+      color: var(--cocoa-light);
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .number-input-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: var(--border-cute);
+      background: #fff;
+      color: var(--cocoa);
+      font-size: 1.4rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--cocoa);
+      transition: transform 0.1s ease;
+    }
+
+    .step-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--cocoa);
+    }
+
+    .total-input {
+      width: 130px;
+      height: 56px;
+      border: var(--border-cute);
+      border-radius: 18px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-align: center;
+      color: var(--cocoa);
+      outline: none;
+    }
+
+    .total-input:focus {
+      box-shadow: 0 0 0 4px var(--gold);
+    }
+
+    .preset-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-chip {
+      background: #fff;
+      border: 2px solid var(--cocoa);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--cocoa);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .preset-chip:hover,
+    .preset-chip.selected {
+      background: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .error-msg {
+      color: var(--red-dark);
+      font-size: 0.88rem;
+      font-weight: 800;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .rule-note {
+      background: #fff3e6;
+      border: 2px dashed #d6b29c;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--cocoa);
+      margin-bottom: 18px;
+    }
+
+    .primary-modal-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #ff7582 0%, var(--red-main) 100%);
+      color: #fff;
+      border: var(--border-cute);
+      border-radius: 18px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--cocoa);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .primary-modal-btn:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .primary-modal-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--cocoa);
+    }
+
+    /* Reveal Capsule Overlay */
+    .reveal-card {
+      max-width: 400px;
+      background: radial-gradient(circle at top, #fffdf9 0%, #fff0eb 100%);
+      overflow: visible;
+    }
+
+    .confetti-burst {
+      position: absolute;
+      inset: -30px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .capsule-stage {
+      position: relative;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0 14px;
+    }
+
+    .reveal-capsule-svg {
+      width: 180px;
+      height: 180px;
+      overflow: visible;
+    }
+
+    .capsule-top-half {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .capsule-bottom-half {
+      transform-box: fill-box;
+      transform-origin: center top;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-backdrop.active .capsule-top-half {
+      animation: openTop 0.65s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .modal-backdrop.active .capsule-bottom-half {
+      animation: openBottom 0.65s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes openTop {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-44px) rotate(-14deg); }
+    }
+
+    @keyframes openBottom {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(34px) rotate(6deg); }
+    }
+
+    .revealed-number-ticket {
+      position: absolute;
+      background: #fff;
+      border: 4px solid var(--cocoa);
+      border-radius: 24px;
+      padding: 12px 28px;
+      box-shadow: 0 8px 0 var(--cocoa), 0 12px 25px rgba(255, 94, 108, 0.25);
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    .modal-backdrop.active .revealed-number-ticket {
+      animation: ticketPop 0.55s 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes ticketPop {
+      0% { opacity: 0; transform: scale(0.4) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .ticket-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--red-dark);
+      letter-spacing: 0.08em;
+    }
+
+    .ticket-num {
+      font-size: 3.1rem;
+      line-height: 1.05;
+      font-weight: 900;
+      color: var(--cocoa);
+    }
+
+    .modal-btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .cancel-btn {
+      flex: 1;
+      background: #fff;
+      color: var(--cocoa);
+      border: var(--border-cute);
+      border-radius: 16px;
+      padding: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--cocoa);
+    }
+
+    .confirm-danger-btn {
+      flex: 1;
+      background: var(--red-main);
+      color: #fff;
+      border: var(--border-cute);
+      border-radius: 16px;
+      padding: 12px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--cocoa);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="garland-bar">
+    <div class="brand-pill">
+      <span>🎄</span>
+      <span>聖誕驚喜扭蛋機</span>
+      <span>🎁</span>
+    </div>
+    <div class="top-controls">
+      <button id="sound-toggle-btn" class="icon-btn" type="button" aria-label="切換音效">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label">音效開</span>
+      </button>
+      <button id="reset-btn" class="icon-btn" type="button">
+        <span>🔄</span>
+        <span>重新設定</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Large Lovely Party Title -->
+  <section class="hero-title-wrap" aria-label="派對標題">
+    <div class="hero-title-card">
+      <span class="hero-emoji">🎄</span>
+      <h1 class="hero-title">約拿單團、那鴻團聖誕BBQ派對</h1>
+      <span class="hero-emoji">🎁</span>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="app-container">
+    <!-- Left: Cute Gachapon Machine -->
+    <section class="machine-stage">
+      <div class="status-ribbon" id="remaining-badge">
+        <span>🎁</span>
+        <span id="remaining-text">請先設定號碼總數</span>
+      </div>
+
+      <div class="machine-wrapper" id="machine-wrapper">
+        <svg class="machine-svg" viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="domeGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="65%" stop-color="#e9f6ff" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#cce7ff" stop-opacity="0.72" />
+            </radialGradient>
+            <linearGradient id="redBodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff7a85" />
+              <stop offset="100%" stop-color="#eb4b5a" />
+            </linearGradient>
+          </defs>
+
+          <!-- Shadow on floor -->
+          <ellipse cx="180" cy="422" rx="116" ry="13" fill="#5a382e" opacity="0.14" />
+
+          <!-- Reindeer Antlers behind top -->
+          <g stroke="#5a382e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#c68b59">
+            <!-- Left Antler -->
+            <path d="M122 86 C104 66, 94 42, 102 24 C106 34, 114 44, 120 48 C118 35, 124 22, 130 18 C130 34, 132 50, 140 68 Z" />
+            <!-- Right Antler -->
+            <path d="M238 86 C256 66, 266 42, 258 24 C254 34, 246 44, 240 48 C242 35, 236 22, 230 18 C230 34, 228 50, 220 68 Z" />
+          </g>
+
+          <g class="machine-body-group">
+            <!-- Dome Back Inner -->
+            <circle cx="180" cy="166" r="108" fill="#fdf6ef" stroke="#5a382e" stroke-width="5" />
+
+            <!-- Capsules inside Dome (10 cute pastel capsules) -->
+            <g id="dome-capsules-layer">
+              <!-- Capsule 1 -->
+              <g class="dome-capsule" transform="translate(118, 195) rotate(-18)">
+                <circle cx="0" cy="0" r="22" fill="#ff7582" stroke="#5a382e" stroke-width="3.5" />
+                <path d="M-22 0 A22 22 0 0 0 22 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+                <ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity="0.7" />
+              </g>
+              <!-- Capsule 2 -->
+              <g class="dome-capsule" transform="translate(164, 205) rotate(14)">
+                <circle cx="0" cy="0" r="23" fill="#5cc99b" stroke="#5a382e" stroke-width="3.5" />
+                <path d="M-23 0 A23 23 0 0 0 23 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+                <ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity="0.7" />
+              </g>
+              <!-- Capsule 3 -->
+              <g class="dome-capsule" transform="translate(215, 202) rotate(-10)">
+                <circle cx="0" cy="0" r="22" fill="#ffd166" stroke="#5a382e" stroke-width="3.5" />
+                <path d="M-22 0 A22 22 0 0 0 22 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+                <ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity="0.7" />
+              </g>
+              <!-- Capsule 4 -->
+              <g class="dome-capsule" transform="translate(245, 174) rotate(26)">
+                <circle cx="0" cy="0" r="21" fill="#7cc6fe" stroke="#5a382e" stroke-width="3.5" />
+                <path d="M-21 0 A21 21 0 0 0 21 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+                <ellipse cx="-6" cy="-8" rx="4.5" ry="2.8" fill="#fff" opacity="0.7" />
+              </g>
+              <!-- Capsule 5 -->
+              <g class="dome-capsule" transform="translate(108, 155) rotate(22)">
+                <circle cx="0" cy="0" r="21" fill="#c7a4ff" stroke="#5a382e" stroke-width="3.5" />
+                <path d="M-21 0 A21 21 0 0 0 21 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+                <ellipse cx="-6" cy="-8" rx="4.5" ry="2.8" fill="#fff" opacity="0.7" />
+              </g>
+              <!-- Capsule 6 -->
+              <g class="dome-capsule" transform="translate(150, 165) rotate(-25)">
+                <circle cx="0" cy="0" r="22" fill="#ffd166" stroke="#5a382e" stroke-width="3.5" />
+                <path d="M-22 0 A22 22 0 0 0 22 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+                <ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity="0.7" />
+              </g>
+              <!-- Capsule 7 -->
+              <g class="dome-capsule" transform="translate(198, 162) rotate(12)">
+                <circle cx="0" cy="0" r="22" fill="#ff7582" stroke="#5a382e" stroke-width="3.5" />
+                <path d="M-22 0 A22 22 0 0 0 22 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+                <ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity="0.7" />
+              </g>
+              <!-- Capsule 8 -->
+              <g class="dome-capsule" transform="translate(132, 122) rotate(8)">
+                <circle cx="0" cy="0" r="20" fill="#7cc6fe" stroke="#5a382e" stroke-width="3.5" />
+                <path d="M-20 0 A20 20 0 0 0 20 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+                <ellipse cx="-6" cy="-8" rx="4.5" ry="2.5" fill="#fff" opacity="0.7" />
+              </g>
+              <!-- Capsule 9 -->
+              <g class="dome-capsule" transform="translate(182, 120) rotate(-18)">
+                <circle cx="0" cy="0" r="20" fill="#5cc99b" stroke="#5a382e" stroke-width="3.5" />
+                <path d="M-20 0 A20 20 0 0 0 20 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+                <ellipse cx="-6" cy="-8" rx="4.5" ry="2.5" fill="#fff" opacity="0.7" />
+              </g>
+              <!-- Capsule 10 -->
+              <g class="dome-capsule" transform="translate(226, 130) rotate(24)">
+                <circle cx="0" cy="0" r="20" fill="#c7a4ff" stroke="#5a382e" stroke-width="3.5" />
+                <path d="M-20 0 A20 20 0 0 0 20 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+                <ellipse cx="-6" cy="-8" rx="4.5" ry="2.5" fill="#fff" opacity="0.7" />
+              </g>
+            </g>
+
+            <!-- Glass Dome Overlay & Gloss -->
+            <circle cx="180" cy="166" r="108" fill="url(#domeGrad)" stroke="#5a382e" stroke-width="5" />
+            <path d="M104 128 A88 88 0 0 1 168 76" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.8" />
+            <circle cx="96" cy="145" r="5" fill="#ffffff" opacity="0.85" />
+
+            <!-- Top Santa Hat Cap -->
+            <path d="M126 70 C134 26, 198 16, 232 48 C242 58, 240 66, 234 70 Z" fill="#ff5e6c" stroke="#5a382e" stroke-width="4.5" stroke-linejoin="round" />
+            <!-- Hat Pom-Pom -->
+            <circle cx="242" cy="54" r="13" fill="#fffaf4" stroke="#5a382e" stroke-width="4" />
+            <!-- Hat Fluffy Brim -->
+            <rect x="112" y="60" width="136" height="24" rx="12" fill="#fffaf4" stroke="#5a382e" stroke-width="4.5" />
+
+            <!-- Neck Collar -->
+            <rect x="92" y="232" width="176" height="24" rx="12" fill="#ffd166" stroke="#5a382e" stroke-width="4.5" />
+            <!-- Cute Holly Berry & Leaves on Collar -->
+            <g transform="translate(180, 244)">
+              <ellipse cx="-14" cy="0" rx="11" ry="6" transform="rotate(-20 -14 0)" fill="#5cc99b" stroke="#5a382e" stroke-width="2.5" />
+              <ellipse cx="14" cy="0" rx="11" ry="6" transform="rotate(20 14 0)" fill="#5cc99b" stroke="#5a382e" stroke-width="2.5" />
+              <circle cx="-4" cy="2" r="5.5" fill="#ff5e6c" stroke="#5a382e" stroke-width="2.5" />
+              <circle cx="5" cy="2" r="5.5" fill="#ff5e6c" stroke="#5a382e" stroke-width="2.5" />
+              <circle cx="0" cy="-4" r="5.5" fill="#ff5e6c" stroke="#5a382e" stroke-width="2.5" />
+            </g>
+
+            <!-- Lower Machine Base -->
+            <path d="M84 256 L276 256 C288 256, 296 264, 296 276 L288 394 C286 408, 276 416, 262 416 L98 416 C84 416, 74 408, 72 394 L64 276 C64 264, 72 256, 84 256 Z" fill="url(#redBodyGrad)" stroke="#5a382e" stroke-width="5" />
+
+            <!-- Cream Front Panel -->
+            <rect x="92" y="274" width="176" height="122" rx="22" fill="#fffaf4" stroke="#5a382e" stroke-width="4" />
+
+            <!-- Cute Cheeky Face on Panel -->
+            <circle cx="118" cy="298" r="4" fill="#5a382e" />
+            <circle cx="242" cy="298" r="4" fill="#5a382e" />
+            <ellipse cx="110" cy="306" rx="6" ry="3.5" fill="#ffb3ba" />
+            <ellipse cx="250" cy="306" rx="6" ry="3.5" fill="#ffb3ba" />
+
+            <!-- Crank Dial Socket -->
+            <circle cx="180" cy="308" r="30" fill="#ffe6d5" stroke="#5a382e" stroke-width="4" />
+
+            <!-- Interactive Crank Knob -->
+            <g class="crank-group" id="svg-crank-btn" role="button" tabindex="0" aria-label="扭動扭蛋旋鈕">
+              <circle cx="180" cy="308" r="22" fill="#ffd166" stroke="#5a382e" stroke-width="4" />
+              <rect x="155" y="301" width="50" height="14" rx="7" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+              <circle cx="180" cy="308" r="5" fill="#ff5e6c" stroke="#5a382e" stroke-width="2.5" />
+            </g>
+
+            <!-- Dispense Chute -->
+            <rect x="136" y="348" width="88" height="40" rx="14" fill="#472b23" stroke="#5a382e" stroke-width="4" />
+            <path d="M142 354 L218 354 L214 366 L146 366 Z" fill="#6b4439" />
+
+            <!-- Dropped Capsule in Chute -->
+            <g class="chute-capsule" id="chute-capsule" transform="translate(180, 368)">
+              <circle cx="0" cy="0" r="15" id="chute-cap-top" fill="#ff7582" stroke="#5a382e" stroke-width="3" />
+              <path d="M-15 0 A15 15 0 0 0 15 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3" />
+              <ellipse cx="-5" cy="-6" rx="3.5" ry="2" fill="#fff" opacity="0.8" />
+            </g>
+
+            <!-- Cute Feet -->
+            <rect x="96" y="410" width="38" height="14" rx="7" fill="#ffd166" stroke="#5a382e" stroke-width="4" />
+            <rect x="226" y="410" width="38" height="14" rx="7" fill="#ffd166" stroke="#5a382e" stroke-width="4" />
+          </g>
+        </svg>
+      </div>
+
+      <button id="spin-btn" class="spin-btn" type="button" disabled>
+        <span>🎁</span>
+        <span id="spin-btn-label">扭一扭抽禮物！</span>
+      </button>
+      <p class="helper-hint" id="helper-hint">每個號碼只會抽出一次，抽完即止 ✨</p>
+
+      <div class="all-done-banner" id="all-done-banner">
+        <h3>🎄 全部禮物已經抽完啦！ 🎅</h3>
+        <p>所有號碼都已經派發完畢，祝大家聖誕快樂！</p>
+        <button id="play-again-btn" class="secondary-btn" type="button">🔄 再玩新一輪</button>
+      </div>
+    </section>
+
+    <!-- Right: Drawn Numbers History Wall -->
+    <section class="history-panel">
+      <div class="history-header">
+        <h2 class="history-title">
+          <span>📜</span>
+          <span>已抽出號碼記錄</span>
+        </h2>
+        <span class="progress-badge" id="progress-badge">0 / 0</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="history-empty" id="history-empty">
+        <div class="empty-emoji">🎀</div>
+        <p><strong>仲未有人抽獎呀！</strong><br />撳左邊「扭一扭」抽出第一位幸運兒啦～</p>
+      </div>
+
+      <div class="history-grid" id="history-grid" style="display: none;"></div>
+    </section>
+  </main>
+
+  <!-- 1. Setup Modal (Ask how many numbers before starting) -->
+  <div class="modal-backdrop active" id="setup-modal">
+    <div class="modal-card">
+      <div class="setup-badge">🎄 約拿單團、那鴻團聖誕BBQ派對</div>
+      <h2>有幾多個號碼要抽？</h2>
+      <p class="modal-desc">請輸入今次準備咗幾多份禮物（號碼由 1 開始），系統會幫你將扭蛋裝滿！</p>
+
+      <div class="number-input-wrap">
+        <button class="step-btn" id="minus-btn" type="button" aria-label="減少">−</button>
+        <input class="total-input" id="total-count-input" type="number" min="1" max="500" value="20" inputmode="numeric" />
+        <button class="step-btn" id="plus-btn" type="button" aria-label="增加">+</button>
+      </div>
+
+      <div class="preset-row">
+        <button class="preset-chip" type="button" data-val="10">10 個</button>
+        <button class="preset-chip" type="button" data-val="15">15 個</button>
+        <button class="preset-chip selected" type="button" data-val="20">20 個</button>
+        <button class="preset-chip" type="button" data-val="30">30 個</button>
+        <button class="preset-chip" type="button" data-val="50">50 個</button>
+      </div>
+
+      <div class="error-msg" id="setup-error"></div>
+
+      <div class="rule-note">✨ 溫馨提示：抽出嘅號碼<strong>不可重複</strong>，抽完即止！</div>
+
+      <button class="primary-modal-btn" id="start-game-btn" type="button">
+        🎅 裝入扭蛋機，開始抽獎！
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Capsule Reveal Modal -->
+  <div class="modal-backdrop" id="reveal-modal">
+    <div class="modal-card reveal-card">
+      <svg class="confetti-burst" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="52" cy="58" r="6" fill="#ff5e6c" />
+        <circle cx="348" cy="64" r="7" fill="#5cc99b" />
+        <circle cx="70" cy="240" r="5" fill="#ffd166" />
+        <circle cx="330" cy="230" r="6" fill="#7cc6fe" />
+        <polygon points="95,36 102,48 88,48" fill="#ffd166" />
+        <polygon points="305,40 313,52 298,52" fill="#c7a4ff" />
+        <rect x="40" y="140" width="10" height="10" rx="2" transform="rotate(25 45 145)" fill="#7cc6fe" />
+        <rect x="352" y="145" width="10" height="10" rx="2" transform="rotate(-20 357 150)" fill="#ff5e6c" />
+      </svg>
+
+      <div class="setup-badge" id="reveal-round-badge">第 1 位幸運兒</div>
+      <h2>🎉 恭喜抽中禮物！</h2>
+
+      <div class="capsule-stage">
+        <svg class="reveal-capsule-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+          <g class="capsule-bottom-half">
+            <path d="M26 90 A64 64 0 0 0 154 90 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="5" />
+            <ellipse cx="90" cy="90" rx="64" ry="10" fill="#f7eadc" stroke="#5a382e" stroke-width="4" />
+          </g>
+          <g class="capsule-top-half">
+            <path d="M26 90 A64 64 0 0 1 154 90 Z" id="reveal-cap-color" fill="#ff7582" stroke="#5a382e" stroke-width="5" />
+            <ellipse cx="64" cy="56" rx="14" ry="7" transform="rotate(-28 64 56)" fill="#ffffff" opacity="0.65" />
+          </g>
+        </svg>
+
+        <div class="revealed-number-ticket">
+          <div class="ticket-label">GIFT NUMBER</div>
+          <div class="ticket-num" id="revealed-number-text">#08</div>
+        </div>
+      </div>
+
+      <p class="modal-desc" id="reveal-subtext">請憑號碼領取對應聖誕禮物 🎁</p>
+
+      <button class="primary-modal-btn" id="close-reveal-btn" type="button">
+        收起並繼續抽獎 ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. Confirm Reset Modal -->
+  <div class="modal-backdrop" id="confirm-reset-modal">
+    <div class="modal-card">
+      <div class="setup-badge">🔄 重新設定</div>
+      <h2>確定要重新開始？</h2>
+      <p class="modal-desc">重新設定將會清空現時嘅抽獎記錄，並重新問你一次總共有幾多個號碼。</p>
+      <div class="modal-btn-row">
+        <button class="cancel-btn" id="cancel-reset-btn" type="button">繼續現時抽獎</button>
+        <button class="confirm-danger-btn" id="confirm-reset-btn" type="button">確定重設</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // ==========================================
+      // 1. Snowfall Canvas Animation
+      // ==========================================
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let flakes = [];
+
+      function resizeSnow() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function initFlakes() {
+        const count = Math.min(55, Math.max(25, Math.floor(window.innerWidth / 25)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 2 + Math.random() * 4,
+          speedY: 0.4 + Math.random() * 0.9,
+          speedX: (Math.random() - 0.5) * 0.45,
+          opacity: 0.45 + Math.random() * 0.45
+        }));
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.speedX;
+          if (f.y > canvas.height + 8) {
+            f.y = -8;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 8) f.x = -8;
+          if (f.x < -8) f.x = canvas.width + 8;
+        }
+        requestAnimationFrame(drawSnow);
+      }
+
+      resizeSnow();
+      initFlakes();
+      drawSnow();
+      window.addEventListener('resize', () => {
+        resizeSnow();
+        initFlakes();
+      });
+
+      // ==========================================
+      // 2. Web Audio API Cute Sound Synthesizer
+      // ==========================================
+      let audioCtx = null;
+      let isMuted = false;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playTone(freq, duration, type = 'sine', startTimeOffset = 0, volume = 0.14) {
+        if (isMuted || !audioCtx) return;
+        const now = audioCtx.currentTime + startTimeOffset;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function playClickSound() {
+        ensureAudio();
+        playTone(620, 0.06, 'triangle', 0, 0.1);
+      }
+
+      function playCrankSequence() {
+        ensureAudio();
+        [0, 0.16, 0.32, 0.48, 0.64, 0.80].forEach((t, idx) => {
+          playTone(300 + (idx % 2) * 90, 0.07, 'square', t, 0.05);
+        });
+      }
+
+      function playDropSound() {
+        ensureAudio();
+        if (isMuted || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(220, now + 0.18);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.28);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.34);
+      }
+
+      function playOpenChime() {
+        ensureAudio();
+        // Cute pop + C5-E5-G5-C6 bell chime
+        playTone(440, 0.08, 'triangle', 0, 0.12);
+        playTone(523.25, 0.24, 'sine', 0.08, 0.15);
+        playTone(659.25, 0.24, 'sine', 0.17, 0.15);
+        playTone(783.99, 0.28, 'sine', 0.26, 0.15);
+        playTone(1046.5, 0.48, 'triangle', 0.35, 0.16);
+      }
+
+      function playAllDoneJingle() {
+        ensureAudio();
+        const notes = [523.25, 659.25, 783.99, 659.25, 1046.5];
+        notes.forEach((n, i) => {
+          playTone(n, i === 4 ? 0.5 : 0.18, 'triangle', i * 0.13, 0.13);
+        });
+      }
+
+      // ==========================================
+      // 3. Game State & Non-Repeating Draw Engine
+      // ==========================================
+      const CAPSULE_COLORS = ['#ff7582', '#5cc99b', '#ffd166', '#7cc6fe', '#c7a4ff'];
+
+      let totalNumbers = 0;
+      let remainingPool = [];
+      let drawnHistory = []; // { order, number, color }
+      let isSpinning = false;
+
+      // DOM Elements
+      const setupModal = document.getElementById('setup-modal');
+      const totalInput = document.getElementById('total-count-input');
+      const minusBtn = document.getElementById('minus-btn');
+      const plusBtn = document.getElementById('plus-btn');
+      const presetChips = document.querySelectorAll('.preset-chip');
+      const setupError = document.getElementById('setup-error');
+      const startGameBtn = document.getElementById('start-game-btn');
+
+      const machineWrapper = document.getElementById('machine-wrapper');
+      const svgCrankBtn = document.getElementById('svg-crank-btn');
+      const spinBtn = document.getElementById('spin-btn');
+      const spinBtnLabel = document.getElementById('spin-btn-label');
+      const remainingText = document.getElementById('remaining-text');
+      const chuteCapTop = document.getElementById('chute-cap-top');
+      const domeCapsules = document.querySelectorAll('.dome-capsule');
+      const allDoneBanner = document.getElementById('all-done-banner');
+      const playAgainBtn = document.getElementById('play-again-btn');
+
+      const progressBadge = document.getElementById('progress-badge');
+      const progressFill = document.getElementById('progress-fill');
+      const historyEmpty = document.getElementById('history-empty');
+      const historyGrid = document.getElementById('history-grid');
+
+      const revealModal = document.getElementById('reveal-modal');
+      const revealRoundBadge = document.getElementById('reveal-round-badge');
+      const revealCapColor = document.getElementById('reveal-cap-color');
+      const revealedNumberText = document.getElementById('revealed-number-text');
+      const revealSubtext = document.getElementById('reveal-subtext');
+      const closeRevealBtn = document.getElementById('close-reveal-btn');
+
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundIcon = document.getElementById('sound-icon');
+      const soundLabel = document.getElementById('sound-label');
+
+      const resetBtn = document.getElementById('reset-btn');
+      const confirmResetModal = document.getElementById('confirm-reset-modal');
+      const cancelResetBtn = document.getElementById('cancel-reset-btn');
+      const confirmResetBtn = document.getElementById('confirm-reset-btn');
+
+      function syncPresetSelection() {
+        const currentVal = totalInput.value.trim();
+        presetChips.forEach((chip) => {
+          chip.classList.toggle('selected', chip.dataset.val === currentVal);
+        });
+      }
+
+      minusBtn.addEventListener('click', () => {
+        playClickSound();
+        const val = parseInt(totalInput.value, 10) || 1;
+        totalInput.value = Math.max(1, val - 1);
+        setupError.textContent = '';
+        syncPresetSelection();
+      });
+
+      plusBtn.addEventListener('click', () => {
+        playClickSound();
+        const val = parseInt(totalInput.value, 10) || 0;
+        totalInput.value = Math.min(500, val + 1);
+        setupError.textContent = '';
+        syncPresetSelection();
+      });
+
+      totalInput.addEventListener('input', () => {
+        setupError.textContent = '';
+        syncPresetSelection();
+      });
+
+      presetChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          playClickSound();
+          totalInput.value = chip.dataset.val;
+          setupError.textContent = '';
+          syncPresetSelection();
+        });
+      });
+
+      function startNewGame(count) {
+        totalNumbers = count;
+        // Build [1..N] and shuffle via Fisher-Yates for guaranteed non-repeating uniform draw
+        remainingPool = Array.from({ length: count }, (_, i) => i + 1);
+        for (let i = remainingPool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [remainingPool[i], remainingPool[j]] = [remainingPool[j], remainingPool[i]];
+        }
+        drawnHistory = [];
+        isSpinning = false;
+
+        machineWrapper.classList.remove('is-spinning', 'has-dropped');
+        allDoneBanner.classList.remove('visible');
+        setupModal.classList.remove('active');
+
+        updateUI();
+      }
+
+      startGameBtn.addEventListener('click', () => {
+        ensureAudio();
+        const val = parseInt(totalInput.value, 10);
+        if (isNaN(val) || val < 1 || val > 500) {
+          setupError.textContent = '請輸入 1 至 500 之間嘅整數呀！';
+          return;
+        }
+        playClickSound();
+        startNewGame(val);
+      });
+
+      totalInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          startGameBtn.click();
+        }
+      });
+
+      function updateUI() {
+        const remaining = remainingPool.length;
+        const drawnCount = drawnHistory.length;
+
+        remainingText.textContent = `剩餘 ${remaining} / ${totalNumbers} 顆`;
+        progressBadge.textContent = `${drawnCount} / ${totalNumbers}`;
+        const pct = totalNumbers > 0 ? Math.round((drawnCount / totalNumbers) * 100) : 0;
+        progressFill.style.width = `${pct}%`;
+
+        // Visually reflect remaining capsules in the dome
+        const visibleRatio = totalNumbers > 0 ? remaining / totalNumbers : 0;
+        const visibleCount = remaining === 0 ? 0 : Math.max(1, Math.ceil(visibleRatio * domeCapsules.length));
+        domeCapsules.forEach((cap, idx) => {
+          if (idx < visibleCount) {
+            cap.style.opacity = '1';
+            cap.style.transform = '';
+          } else {
+            cap.style.opacity = '0';
+          }
+        });
+
+        // Spin button state
+        if (remaining === 0) {
+          spinBtn.disabled = true;
+          spinBtnLabel.textContent = '全部號碼已抽完！';
+          allDoneBanner.classList.add('visible');
+        } else {
+          spinBtn.disabled = isSpinning;
+          spinBtnLabel.textContent = isSpinning ? '扭蛋滾動中⋯' : '扭一扭抽禮物！';
+        }
+
+        // History grid
+        if (drawnCount === 0) {
+          historyEmpty.style.display = 'flex';
+          historyGrid.style.display = 'none';
+          historyGrid.innerHTML = '';
+        } else {
+          historyEmpty.style.display = 'none';
+          historyGrid.style.display = 'grid';
+          historyGrid.innerHTML = '';
+
+          drawnHistory.forEach((item, idx) => {
+            const isLatest = idx === drawnHistory.length - 1;
+            const card = document.createElement('div');
+            card.className = `history-card${isLatest ? ' is-latest' : ''}`;
+            card.innerHTML = `
+              ${isLatest ? '<span class="latest-tag">NEW</span>' : ''}
+              <div class="history-order">第 ${item.order} 位</div>
+              <div class="history-number" style="background: ${item.color}33;">#${item.number}</div>
+            `;
+            historyGrid.appendChild(card);
+          });
+          // Auto scroll to newest
+          historyGrid.scrollTop = historyGrid.scrollHeight;
+        }
+      }
+
+      function triggerDraw() {
+        if (isSpinning || remainingPool.length === 0) return;
+
+        isSpinning = true;
+        machineWrapper.classList.remove('has-dropped');
+        machineWrapper.classList.add('is-spinning');
+        updateUI();
+        playCrankSequence();
+
+        // Pop the next pre-shuffled unique number
+        const drawnNumber = remainingPool.pop();
+        const color = CAPSULE_COLORS[Math.floor(Math.random() * CAPSULE_COLORS.length)];
+        const order = drawnHistory.length + 1;
+
+        setTimeout(() => {
+          machineWrapper.classList.remove('is-spinning');
+          chuteCapTop.setAttribute('fill', color);
+          machineWrapper.classList.add('has-dropped');
+          playDropSound();
+
+          setTimeout(() => {
+            drawnHistory.push({ order, number: drawnNumber, color });
+            isSpinning = false;
+            updateUI();
+
+            // Show Reveal Modal
+            revealRoundBadge.textContent = `第 ${order} 位幸運兒`;
+            revealCapColor.setAttribute('fill', color);
+            revealedNumberText.textContent = `#${drawnNumber}`;
+
+            if (remainingPool.length === 0) {
+              revealSubtext.textContent = '呢個係最後一份禮物啦！Merry Christmas 🎄';
+              closeRevealBtn.textContent = '查看抽獎總結 🎉';
+            } else {
+              revealSubtext.textContent = `請憑號碼 #${drawnNumber} 領取對應聖誕禮物 🎁（仲剩 ${remainingPool.length} 顆）`;
+              closeRevealBtn.textContent = '收起並繼續抽獎 ✨';
+            }
+
+            revealModal.classList.add('active');
+            playOpenChime();
+          }, 480);
+        }, 1050);
+      }
+
+      spinBtn.addEventListener('click', triggerDraw);
+      svgCrankBtn.addEventListener('click', triggerDraw);
+      svgCrankBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerDraw();
+        }
+      });
+
+      closeRevealBtn.addEventListener('click', () => {
+        playClickSound();
+        revealModal.classList.remove('active');
+        if (remainingPool.length === 0) {
+          setTimeout(playAllDoneJingle, 150);
+        }
+      });
+
+      // Sound Toggle
+      soundToggleBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        soundIcon.textContent = isMuted ? '🔇' : '🔊';
+        soundLabel.textContent = isMuted ? '已靜音' : '音效開';
+        if (!isMuted) {
+          playClickSound();
+        }
+      });
+
+      // Reset Flow
+      function openSetupModal() {
+        setupError.textContent = '';
+        setupModal.classList.add('active');
+        totalInput.focus();
+      }
+
+      resetBtn.addEventListener('click', () => {
+        playClickSound();
+        if (drawnHistory.length === 0 || remainingPool.length === 0) {
+          openSetupModal();
+        } else {
+          confirmResetModal.classList.add('active');
+        }
+      });
+
+      playAgainBtn.addEventListener('click', () => {
+        playClickSound();
+        openSetupModal();
+      });
+
+      cancelResetBtn.addEventListener('click', () => {
+        playClickSound();
+        confirmResetModal.classList.remove('active');
+      });
+
+      confirmResetBtn.addEventListener('click', () => {
+        playClickSound();
+        confirmResetModal.classList.remove('active');
+        openSetupModal();
+      });
+    })();
+  </script>
+</body>
+</html>
