@@ -822,6 +822,10 @@
       <span class="hero-emoji">🎁</span>
     </div>
     <div class="top-controls">
+      <button id="bgm-toggle-btn" class="icon-btn" type="button" aria-label="切換聖誕背景音樂">
+        <span id="bgm-icon">🎵</span>
+        <span id="bgm-label">聖誕歌開</span>
+      </button>
       <button id="sound-toggle-btn" class="icon-btn" type="button" aria-label="切換音效">
         <span id="sound-icon">🔊</span>
         <span id="sound-label">音效開</span>
@@ -1250,10 +1254,55 @@
         });
       }
 
+      // Realistic Gachapon Mechanical Gear & Ratchet Sound
+      function scheduleGearTooth(ctx, startOffset, pitchFactor = 1.0, volume = 0.26) {
+        const now = ctx.currentTime + startOffset;
+
+        // 1. Crisp plastic/metal ratchet click (bandpass filtered noise burst)
+        const bufSize = Math.floor(ctx.sampleRate * 0.032);
+        const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+        }
+        const noiseSrc = ctx.createBufferSource();
+        noiseSrc.buffer = noiseBuf;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(2100 * pitchFactor, now);
+        filter.Q.setValueAtTime(2.6, now);
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(volume, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+
+        noiseSrc.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noiseSrc.start(now);
+
+        // 2. Mechanical gear tooth clack body
+        const osc = ctx.createOscillator();
+        const oscGain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(240 * pitchFactor, now);
+        osc.frequency.exponentialRampToValueAtTime(92, now + 0.045);
+        oscGain.gain.setValueAtTime(volume * 0.75, now);
+        oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(oscGain);
+        oscGain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      }
+
       function playCrankSequence() {
         ensureAudioAndRun((ctx) => {
-          [0, 0.16, 0.32, 0.48, 0.64, 0.80].forEach((t, idx) => {
-            scheduleTone(ctx, 320 + (idx % 2) * 110, 0.08, 'square', t, 0.14);
+          // Two realistic half-turn cranking bursts with gear ratchet teeth
+          const toothTimes = [0.00, 0.08, 0.16, 0.25, 0.35, 0.50, 0.58, 0.66, 0.75, 0.87];
+          toothTimes.forEach((t, idx) => {
+            const pitch = 0.92 + (idx % 3) * 0.08;
+            scheduleGearTooth(ctx, t, pitch, idx === 4 || idx === 9 ? 0.34 : 0.25);
           });
         });
       }
@@ -1298,6 +1347,98 @@
       }
 
       // ==========================================
+      // 2b. Christmas Background Music (Jingle Bells Music Box)
+      // ==========================================
+      let isBgmOn = true;
+      let bgmTimerId = null;
+      let bgmNoteIndex = 0;
+      let bgmNextNoteTime = 0;
+
+      // [freq, beats, bassFreq] — Jingle Bells Chorus (C Major)
+      const BEAT_SEC = 0.32;
+      const JINGLE_BELLS = [
+        [659.25, 1, 261.63], [659.25, 1, 0], [659.25, 2, 196.00],
+        [659.25, 1, 261.63], [659.25, 1, 0], [659.25, 2, 196.00],
+        [659.25, 1, 261.63], [783.99, 1, 0], [523.25, 1.5, 261.63], [587.33, 0.5, 0],
+        [659.25, 4, 261.63],
+
+        [698.46, 1, 174.61], [698.46, 1, 0], [698.46, 1.5, 174.61], [698.46, 0.5, 0],
+        [698.46, 1, 261.63], [659.25, 1, 0], [659.25, 1, 261.63], [659.25, 0.5, 0], [659.25, 0.5, 0],
+        [659.25, 1, 196.00], [587.33, 1, 0], [587.33, 1, 196.00], [659.25, 1, 0],
+        [587.33, 2, 196.00], [783.99, 2, 196.00],
+
+        [659.25, 1, 261.63], [659.25, 1, 0], [659.25, 2, 196.00],
+        [659.25, 1, 261.63], [659.25, 1, 0], [659.25, 2, 196.00],
+        [659.25, 1, 261.63], [783.99, 1, 0], [523.25, 1.5, 261.63], [587.33, 0.5, 0],
+        [659.25, 4, 261.63],
+
+        [698.46, 1, 174.61], [698.46, 1, 0], [698.46, 1.5, 174.61], [698.46, 0.5, 0],
+        [698.46, 1, 261.63], [659.25, 1, 0], [659.25, 1, 261.63], [659.25, 0.5, 0], [659.25, 0.5, 0],
+        [783.99, 1, 196.00], [783.99, 1, 0], [698.46, 1, 196.00], [587.33, 1, 0],
+        [523.25, 4, 261.63]
+      ];
+
+      function scheduleBgmNote(ctx, freq, when, dur, bassFreq) {
+        // Music-box bell melody
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, when);
+        gain.gain.setValueAtTime(0.001, when);
+        gain.gain.linearRampToValueAtTime(0.11, when + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.001, when + Math.min(dur * 0.92, 0.55));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(when);
+        osc.stop(when + Math.min(dur, 0.6));
+
+        // Soft warm accompaniment bass
+        if (bassFreq > 0) {
+          const bassOsc = ctx.createOscillator();
+          const bassGain = ctx.createGain();
+          bassOsc.type = 'triangle';
+          bassOsc.frequency.setValueAtTime(bassFreq, when);
+          bassGain.gain.setValueAtTime(0.001, when);
+          bassGain.gain.linearRampToValueAtTime(0.055, when + 0.03);
+          bassGain.gain.exponentialRampToValueAtTime(0.001, when + 0.45);
+          bassOsc.connect(bassGain);
+          bassGain.connect(ctx.destination);
+          bassOsc.start(when);
+          bassOsc.stop(when + 0.48);
+        }
+      }
+
+      function bgmSchedulerTick() {
+        if (!isBgmOn || isMuted) return;
+        const ctx = getAudioContext();
+        if (!ctx || ctx.state !== 'running') return;
+
+        while (bgmNextNoteTime < ctx.currentTime + 0.25) {
+          const [freq, beats, bassFreq] = JINGLE_BELLS[bgmNoteIndex];
+          const dur = beats * BEAT_SEC;
+          scheduleBgmNote(ctx, freq, bgmNextNoteTime, dur, bassFreq);
+          bgmNextNoteTime += dur;
+          bgmNoteIndex = (bgmNoteIndex + 1) % JINGLE_BELLS.length;
+        }
+      }
+
+      function startBgm() {
+        if (!isBgmOn || isMuted || bgmTimerId !== null) return;
+        ensureAudioAndRun((ctx) => {
+          if (!isBgmOn || isMuted || bgmTimerId !== null) return;
+          bgmNextNoteTime = ctx.currentTime + 0.06;
+          bgmTimerId = setInterval(bgmSchedulerTick, 80);
+        });
+      }
+
+      function stopBgm() {
+        if (bgmTimerId !== null) {
+          clearInterval(bgmTimerId);
+          bgmTimerId = null;
+        }
+      }
+
+      // ==========================================
       // 3. Game State & Non-Repeating Draw Engine
       // ==========================================
       const CAPSULE_COLORS = ['#ff7582', '#5cc99b', '#ffd166', '#7cc6fe', '#c7a4ff'];
@@ -1338,6 +1479,9 @@
       const revealSubtext = document.getElementById('reveal-subtext');
       const closeRevealBtn = document.getElementById('close-reveal-btn');
 
+      const bgmToggleBtn = document.getElementById('bgm-toggle-btn');
+      const bgmIcon = document.getElementById('bgm-icon');
+      const bgmLabel = document.getElementById('bgm-label');
       const soundToggleBtn = document.getElementById('sound-toggle-btn');
       const soundIcon = document.getElementById('sound-icon');
       const soundLabel = document.getElementById('sound-label');
@@ -1411,6 +1555,7 @@
         }
         playClickSound();
         startNewGame(val);
+        startBgm();
       });
 
       totalInput.addEventListener('keydown', (e) => {
@@ -1537,13 +1682,33 @@
         }
       });
 
+      // BGM Toggle
+      bgmToggleBtn.addEventListener('click', () => {
+        unlockAudio();
+        isBgmOn = !isBgmOn;
+        bgmIcon.textContent = isBgmOn ? '🎵' : '🔕';
+        bgmLabel.textContent = isBgmOn ? '聖誕歌開' : '聖誕歌關';
+        playClickSound();
+        if (isBgmOn && !isMuted) {
+          startBgm();
+        } else {
+          stopBgm();
+        }
+      });
+
       // Sound Toggle
       soundToggleBtn.addEventListener('click', () => {
+        unlockAudio();
         isMuted = !isMuted;
         soundIcon.textContent = isMuted ? '🔇' : '🔊';
         soundLabel.textContent = isMuted ? '已靜音' : '音效開';
-        if (!isMuted) {
+        if (isMuted) {
+          stopBgm();
+        } else {
           playClickSound();
+          if (isBgmOn) {
+            startBgm();
+          }
         }
       });
 
