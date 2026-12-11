@@ -10,19 +10,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@700;800;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #fffbe8;
-      --bg-bottom: #ffe7dc;
+      --bg-top: #fff6f4;
+      --bg-bottom: #ffe2e7;
       --cocoa: #5a382e;
       --cocoa-light: #8c6258;
-      --red-main: #ff525a;
-      --red-dark: #e03a43;
+      --red-main: #ff5e6c;
+      --red-dark: #e04352;
       --red-soft: #ffd6da;
-      --cream: #fffdf7;
+      --cream: #fffaf5;
       --cream-dark: #f7eadc;
       --mint: #5cc99b;
       --mint-dark: #3da87c;
-      --gold: #ffe14d;
-      --gold-dark: #f5b800;
+      --gold: #ffd166;
+      --gold-dark: #f4b428;
       --sky: #7cc6fe;
       --lavender: #c7a4ff;
       --shadow-soft: 0 14px 35px rgba(90, 56, 46, 0.12);
@@ -38,7 +38,7 @@
     body {
       font-family: 'Nunito', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
       color: var(--cocoa);
-      background: linear-gradient(170deg, var(--bg-top) 0%, #fff4d6 50%, var(--bg-bottom) 100%);
+      background: linear-gradient(170deg, var(--bg-top) 0%, #fff0ed 50%, var(--bg-bottom) 100%);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
@@ -843,101 +843,88 @@
       </div>
 
       <div class="machine-wrapper" id="machine-wrapper">
-        <svg class="machine-svg" viewBox="0 0 390 445" xmlns="http://www.w3.org/2000/svg">
+        <svg class="machine-svg" viewBox="0 0 380 445" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="domeGrad" cx="35%" cy="30%" r="70%">
               <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
               <stop offset="65%" stop-color="#e9f6ff" stop-opacity="0.52" />
               <stop offset="100%" stop-color="#cce7ff" stop-opacity="0.72" />
             </radialGradient>
-            <linearGradient id="pikaBodyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffe966" />
-              <stop offset="100%" stop-color="#ffc81a" />
+            <linearGradient id="jpRedBodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff7a86" />
+              <stop offset="100%" stop-color="#eb4b5a" />
             </linearGradient>
           </defs>
 
           <!-- Shadow on floor -->
-          <ellipse cx="185" cy="424" rx="118" ry="13" fill="#5a382e" opacity="0.14" />
+          <ellipse cx="190" cy="424" rx="118" ry="13" fill="#5a382e" opacity="0.14" />
+
+          <!-- Cute Sparkles around Japanese Christmas Machine -->
+          <g fill="#ffd166" stroke="#5a382e" stroke-width="2" stroke-linejoin="round">
+            <polygon points="56,115 60,124 69,128 60,132 56,141 52,132 43,128 52,124" />
+            <polygon points="326,105 329,112 336,115 329,118 326,125 323,118 316,115 323,112" />
+            <circle cx="48" cy="210" r="5" fill="#ff9eb5" />
+            <circle cx="334" cy="220" r="5" fill="#5cc99b" />
+          </g>
 
           <g class="machine-body-group">
-            <!-- Pikachu Lightning-Bolt Tail (behind right side of body) -->
-            <g stroke="#5a382e" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M276 340 L312 315 L302 292 L346 256 L332 232 L372 192 L348 184 L314 226 L326 246 L284 282 L294 304 L268 326 Z" fill="#ffe14d" />
-              <!-- Brown base of tail -->
-              <path d="M276 340 L294 328 L286 312 L268 326 Z" fill="#8c5228" />
-            </g>
-
-            <!-- Pikachu Left & Right Pointy Ears with Black Tips -->
-            <g stroke="#5a382e" stroke-width="4.5" stroke-linejoin="round">
-              <!-- Left Ear -->
-              <path d="M112 96 C88 64, 72 30, 82 12 C98 16, 122 38, 138 72 Z" fill="#ffe14d" />
-              <path d="M82 12 C94 15, 108 26, 118 40 C104 42, 92 48, 86 56 C78 38, 76 22, 82 12 Z" fill="#2d221e" />
-              <!-- Right Ear -->
-              <path d="M258 96 C282 64, 298 30, 288 12 C272 16, 248 38, 232 72 Z" fill="#ffe14d" />
-              <path d="M288 12 C276 15, 262 26, 252 40 C266 42, 278 48, 284 56 C292 38, 294 22, 288 12 Z" fill="#2d221e" />
+            <!-- Kawaii Reindeer Antlers + Mini Bear Ears behind Santa Hat -->
+            <g stroke="#5a382e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="#d49b6a">
+              <path d="M126 88 C108 66, 98 42, 106 24 C110 34, 118 44, 124 48 C122 35, 128 22, 134 18 C134 34, 136 50, 144 68 Z" />
+              <path d="M254 88 C272 66, 282 42, 274 24 C270 34, 262 44, 256 48 C258 35, 252 22, 246 18 C246 34, 244 50, 236 68 Z" />
             </g>
 
             <!-- Dome Back Inner -->
-            <circle cx="185" cy="168" r="108" fill="#fffdf5" stroke="#5a382e" stroke-width="5" />
+            <circle cx="190" cy="168" r="108" fill="#fffdf7" stroke="#5a382e" stroke-width="5" />
 
             <!-- Capsules inside Dome (10 cute pastel capsules) -->
             <g id="dome-capsules-layer">
-              <!-- Capsule 1 -->
-              <g class="dome-capsule" transform="translate(123, 197) rotate(-18)">
-                <circle cx="0" cy="0" r="22" fill="#ff5e6c" stroke="#5a382e" stroke-width="3.5" />
+              <g class="dome-capsule" transform="translate(128, 197) rotate(-18)">
+                <circle cx="0" cy="0" r="22" fill="#ff7582" stroke="#5a382e" stroke-width="3.5" />
                 <path d="M-22 0 A22 22 0 0 0 22 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
                 <ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity="0.7" />
               </g>
-              <!-- Capsule 2 -->
-              <g class="dome-capsule" transform="translate(169, 207) rotate(14)">
-                <circle cx="0" cy="0" r="23" fill="#ffe14d" stroke="#5a382e" stroke-width="3.5" />
+              <g class="dome-capsule" transform="translate(174, 207) rotate(14)">
+                <circle cx="0" cy="0" r="23" fill="#5cc99b" stroke="#5a382e" stroke-width="3.5" />
                 <path d="M-23 0 A23 23 0 0 0 23 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
                 <ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity="0.7" />
               </g>
-              <!-- Capsule 3 -->
-              <g class="dome-capsule" transform="translate(220, 204) rotate(-10)">
-                <circle cx="0" cy="0" r="22" fill="#5cc99b" stroke="#5a382e" stroke-width="3.5" />
+              <g class="dome-capsule" transform="translate(225, 204) rotate(-10)">
+                <circle cx="0" cy="0" r="22" fill="#ffd166" stroke="#5a382e" stroke-width="3.5" />
                 <path d="M-22 0 A22 22 0 0 0 22 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
                 <ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity="0.7" />
               </g>
-              <!-- Capsule 4 -->
-              <g class="dome-capsule" transform="translate(250, 176) rotate(26)">
+              <g class="dome-capsule" transform="translate(255, 176) rotate(26)">
                 <circle cx="0" cy="0" r="21" fill="#7cc6fe" stroke="#5a382e" stroke-width="3.5" />
                 <path d="M-21 0 A21 21 0 0 0 21 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
                 <ellipse cx="-6" cy="-8" rx="4.5" ry="2.8" fill="#fff" opacity="0.7" />
               </g>
-              <!-- Capsule 5 -->
-              <g class="dome-capsule" transform="translate(113, 157) rotate(22)">
+              <g class="dome-capsule" transform="translate(118, 157) rotate(22)">
                 <circle cx="0" cy="0" r="21" fill="#c7a4ff" stroke="#5a382e" stroke-width="3.5" />
                 <path d="M-21 0 A21 21 0 0 0 21 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
                 <ellipse cx="-6" cy="-8" rx="4.5" ry="2.8" fill="#fff" opacity="0.7" />
               </g>
-              <!-- Capsule 6 -->
-              <g class="dome-capsule" transform="translate(155, 167) rotate(-25)">
-                <circle cx="0" cy="0" r="22" fill="#ffe14d" stroke="#5a382e" stroke-width="3.5" />
+              <g class="dome-capsule" transform="translate(160, 167) rotate(-25)">
+                <circle cx="0" cy="0" r="22" fill="#ffd166" stroke="#5a382e" stroke-width="3.5" />
                 <path d="M-22 0 A22 22 0 0 0 22 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
                 <ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity="0.7" />
               </g>
-              <!-- Capsule 7 -->
-              <g class="dome-capsule" transform="translate(203, 164) rotate(12)">
-                <circle cx="0" cy="0" r="22" fill="#ff5e6c" stroke="#5a382e" stroke-width="3.5" />
+              <g class="dome-capsule" transform="translate(208, 164) rotate(12)">
+                <circle cx="0" cy="0" r="22" fill="#ff7582" stroke="#5a382e" stroke-width="3.5" />
                 <path d="M-22 0 A22 22 0 0 0 22 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
                 <ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity="0.7" />
               </g>
-              <!-- Capsule 8 -->
-              <g class="dome-capsule" transform="translate(137, 124) rotate(8)">
+              <g class="dome-capsule" transform="translate(142, 124) rotate(8)">
                 <circle cx="0" cy="0" r="20" fill="#7cc6fe" stroke="#5a382e" stroke-width="3.5" />
                 <path d="M-20 0 A20 20 0 0 0 20 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
                 <ellipse cx="-6" cy="-8" rx="4.5" ry="2.5" fill="#fff" opacity="0.7" />
               </g>
-              <!-- Capsule 9 -->
-              <g class="dome-capsule" transform="translate(187, 122) rotate(-18)">
+              <g class="dome-capsule" transform="translate(192, 122) rotate(-18)">
                 <circle cx="0" cy="0" r="20" fill="#5cc99b" stroke="#5a382e" stroke-width="3.5" />
                 <path d="M-20 0 A20 20 0 0 0 20 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
                 <ellipse cx="-6" cy="-8" rx="4.5" ry="2.5" fill="#fff" opacity="0.7" />
               </g>
-              <!-- Capsule 10 -->
-              <g class="dome-capsule" transform="translate(231, 132) rotate(24)">
+              <g class="dome-capsule" transform="translate(236, 132) rotate(24)">
                 <circle cx="0" cy="0" r="20" fill="#c7a4ff" stroke="#5a382e" stroke-width="3.5" />
                 <path d="M-20 0 A20 20 0 0 0 20 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
                 <ellipse cx="-6" cy="-8" rx="4.5" ry="2.5" fill="#fff" opacity="0.7" />
@@ -945,68 +932,68 @@
             </g>
 
             <!-- Glass Dome Overlay & Gloss -->
-            <circle cx="185" cy="168" r="108" fill="url(#domeGrad)" stroke="#5a382e" stroke-width="5" />
-            <path d="M109 130 A88 88 0 0 1 173 78" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.8" />
-            <circle cx="101" cy="147" r="5" fill="#ffffff" opacity="0.85" />
+            <circle cx="190" cy="168" r="108" fill="url(#domeGrad)" stroke="#5a382e" stroke-width="5" />
+            <path d="M114 130 A88 88 0 0 1 178 78" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.82" />
+            <circle cx="106" cy="147" r="5" fill="#ffffff" opacity="0.85" />
 
-            <!-- Cute Mini Santa Hat perched between Pikachu Ears -->
-            <path d="M142 64 C148 26, 198 18, 224 44 C232 52, 230 60, 226 64 Z" fill="#ff525a" stroke="#5a382e" stroke-width="4.5" stroke-linejoin="round" />
-            <circle cx="232" cy="50" r="11" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
-            <rect x="132" y="56" width="102" height="20" rx="10" fill="#fffaf4" stroke="#5a382e" stroke-width="4" />
+            <!-- Fluffy Japanese Santa Hat -->
+            <path d="M134 68 C142 24, 208 14, 242 46 C252 56, 250 64, 244 68 Z" fill="#ff5e6c" stroke="#5a382e" stroke-width="4.5" stroke-linejoin="round" />
+            <circle cx="252" cy="52" r="13" fill="#fffaf4" stroke="#5a382e" stroke-width="4" />
+            <rect x="120" y="58" width="140" height="24" rx="12" fill="#fffaf4" stroke="#5a382e" stroke-width="4.5" />
 
-            <!-- Festive Red Collar -->
-            <rect x="97" y="234" width="176" height="24" rx="12" fill="#ff525a" stroke="#5a382e" stroke-width="4.5" />
-            <!-- Golden Bell on Collar -->
-            <circle cx="185" cy="248" r="10" fill="#ffe14d" stroke="#5a382e" stroke-width="3.5" />
-            <line x1="181" y1="252" x2="189" y2="252" stroke="#5a382e" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Lower Machine Base (Japanese Strawberry-Red) -->
+            <path d="M94 256 L286 256 C298 256, 306 264, 306 276 L298 396 C296 410, 286 418, 272 418 L108 418 C94 418, 84 410, 82 396 L74 276 C74 264, 82 256, 94 256 Z" fill="url(#jpRedBodyGrad)" stroke="#5a382e" stroke-width="5" />
 
-            <!-- Lower Machine Base (Pikachu Sunny Yellow) -->
-            <path d="M89 258 L281 258 C293 258, 301 266, 301 278 L293 396 C291 410, 281 418, 267 418 L103 418 C89 418, 79 410, 77 396 L69 278 C69 266, 77 258, 89 258 Z" fill="url(#pikaBodyGrad)" stroke="#5a382e" stroke-width="5" />
+            <!-- Japanese Christmas Cake Whipped Cream Frosting Drip along Neck -->
+            <path d="M92 234 L288 234 C294 234, 298 240, 298 248 L298 260 C298 270, 286 274, 278 266 C270 258, 260 272, 250 274 C240 276, 232 262, 222 264 C212 266, 204 278, 190 278 C176 278, 168 266, 158 264 C148 262, 140 276, 130 274 C120 272, 110 258, 102 266 C94 274, 82 270, 82 260 L82 248 C82 240, 86 234, 92 234 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="4.5" stroke-linejoin="round" />
+
+            <!-- Kawaii Red Ribbon Bow & Holly Berry on Cream Collar -->
+            <g transform="translate(190, 246)">
+              <path d="M-8 0 L-28 -11 C-32 -4, -32 6, -28 11 Z" fill="#ffd166" stroke="#5a382e" stroke-width="3" stroke-linejoin="round" />
+              <path d="M8 0 L28 -11 C32 -4, 32 6, 28 11 Z" fill="#ffd166" stroke="#5a382e" stroke-width="3" stroke-linejoin="round" />
+              <ellipse cx="-16" cy="-9" rx="9" ry="5" transform="rotate(-25 -16 -9)" fill="#5cc99b" stroke="#5a382e" stroke-width="2.5" />
+              <ellipse cx="16" cy="-9" rx="9" ry="5" transform="rotate(25 16 -9)" fill="#5cc99b" stroke="#5a382e" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="8" fill="#ff5e6c" stroke="#5a382e" stroke-width="3" />
+            </g>
 
             <!-- Cream Front Panel -->
-            <rect x="97" y="276" width="176" height="122" rx="24" fill="#fffdf5" stroke="#5a382e" stroke-width="4" />
+            <rect x="102" y="280" width="176" height="118" rx="24" fill="#fffaf4" stroke="#5a382e" stroke-width="4" />
 
-            <!-- Pikachu Glossy Eyes + Rosy Red Electric Cheeks + Happy Smile -->
+            <!-- Kawaii Japanese Anime Eyes + Rosy Cheeks + Cute Smile -->
             <g>
-              <!-- Left Eye -->
-              <circle cx="128" cy="298" r="7.5" fill="#2d221e" />
-              <circle cx="125.5" cy="295" r="2.8" fill="#ffffff" />
-              <!-- Right Eye -->
-              <circle cx="242" cy="298" r="7.5" fill="#2d221e" />
-              <circle cx="239.5" cy="295" r="2.8" fill="#ffffff" />
-              <!-- Rosy Red Cheeks -->
-              <circle cx="114" cy="316" r="10.5" fill="#ff4d5a" stroke="#5a382e" stroke-width="2.2" />
-              <circle cx="256" cy="316" r="10.5" fill="#ff4d5a" stroke="#5a382e" stroke-width="2.2" />
-              <!-- Cute Nose & Cat Smile -->
-              <polygon points="182,279 188,279 185,283" fill="#2d221e" />
-              <path d="M174 287 Q180 293 185 287 Q190 293 196 287" fill="none" stroke="#5a382e" stroke-width="2.8" stroke-linecap="round" />
+              <circle cx="132" cy="303" r="6" fill="#5a382e" />
+              <circle cx="130" cy="301" r="2.2" fill="#ffffff" />
+              <circle cx="248" cy="303" r="6" fill="#5a382e" />
+              <circle cx="246" cy="301" r="2.2" fill="#ffffff" />
+              <ellipse cx="122" cy="313" rx="8" ry="4.5" fill="#ffb3ba" />
+              <ellipse cx="258" cy="313" rx="8" ry="4.5" fill="#ffb3ba" />
+              <path d="M181 289 Q185.5 294 190 289 Q194.5 294 199 289" fill="none" stroke="#5a382e" stroke-width="2.5" stroke-linecap="round" />
             </g>
 
             <!-- Crank Dial Socket -->
-            <circle cx="185" cy="316" r="28" fill="#ffe9d6" stroke="#5a382e" stroke-width="4" />
+            <circle cx="190" cy="318" r="28" fill="#ffe6d5" stroke="#5a382e" stroke-width="4" />
 
-            <!-- Interactive Pokéball-Style Crank Knob -->
+            <!-- Interactive Golden Star Crank Knob -->
             <g class="crank-group" id="svg-crank-btn" role="button" tabindex="0" aria-label="扭動扭蛋旋鈕">
-              <circle cx="185" cy="316" r="21" fill="#fffaf4" stroke="#5a382e" stroke-width="4" />
-              <path d="M164 316 A21 21 0 0 1 206 316 Z" fill="#ff525a" stroke="#5a382e" stroke-width="3.5" />
-              <rect x="163" y="311" width="44" height="10" rx="5" fill="#5a382e" />
-              <circle cx="185" cy="316" r="7" fill="#ffe14d" stroke="#5a382e" stroke-width="3" />
+              <circle cx="190" cy="318" r="21" fill="#ffd166" stroke="#5a382e" stroke-width="4" />
+              <rect x="166" y="311" width="48" height="14" rx="7" fill="#fffaf4" stroke="#5a382e" stroke-width="3.5" />
+              <circle cx="190" cy="318" r="5.5" fill="#ff5e6c" stroke="#5a382e" stroke-width="2.5" />
             </g>
 
             <!-- Dispense Chute -->
-            <rect x="141" y="352" width="88" height="38" rx="14" fill="#472b23" stroke="#5a382e" stroke-width="4" />
-            <path d="M147 358 L223 358 L219 370 L151 370 Z" fill="#6b4439" />
+            <rect x="146" y="352" width="88" height="38" rx="14" fill="#472b23" stroke="#5a382e" stroke-width="4" />
+            <path d="M152 358 L228 358 L224 370 L156 370 Z" fill="#6b4439" />
 
             <!-- Dropped Capsule in Chute -->
-            <g class="chute-capsule" id="chute-capsule" transform="translate(185, 371)">
-              <circle cx="0" cy="0" r="15" id="chute-cap-top" fill="#ffe14d" stroke="#5a382e" stroke-width="3" />
+            <g class="chute-capsule" id="chute-capsule" transform="translate(190, 371)">
+              <circle cx="0" cy="0" r="15" id="chute-cap-top" fill="#ff7582" stroke="#5a382e" stroke-width="3" />
               <path d="M-15 0 A15 15 0 0 0 15 0 Z" fill="#fffaf4" stroke="#5a382e" stroke-width="3" />
               <ellipse cx="-5" cy="-6" rx="3.5" ry="2" fill="#fff" opacity="0.8" />
             </g>
 
-            <!-- Cute Pikachu Feet -->
-            <rect x="101" y="412" width="38" height="14" rx="7" fill="#ffe14d" stroke="#5a382e" stroke-width="4" />
-            <rect x="231" y="412" width="38" height="14" rx="7" fill="#ffe14d" stroke="#5a382e" stroke-width="4" />
+            <!-- Cute Cream Feet -->
+            <rect x="106" y="412" width="38" height="14" rx="7" fill="#ffd166" stroke="#5a382e" stroke-width="4" />
+            <rect x="236" y="412" width="38" height="14" rx="7" fill="#ffd166" stroke="#5a382e" stroke-width="4" />
           </g>
         </svg>
       </div>
