@@ -54,7 +54,7 @@
       z-index: 1;
     }
 
-    /* Top Garland Decoration — Title + Buttons on First Line */
+    /* Top Garland Decoration — Centered Party Title */
     .garland-bar {
       position: relative;
       z-index: 2;
@@ -63,7 +63,7 @@
       margin: 0 auto;
       padding: 16px 20px 10px;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
@@ -788,18 +788,12 @@
 <body>
   <canvas id="snow-canvas"></canvas>
 
-  <!-- Header: Title + Controls aligned on first line -->
+  <!-- Header: Centered Party Title -->
   <header class="garland-bar">
     <div class="hero-title-card">
       <span class="hero-emoji">🎄</span>
       <h1 class="hero-title">約拿單團、那鴻團聖誕BBQ派對</h1>
       <span class="hero-emoji">🎁</span>
-    </div>
-    <div class="top-controls">
-      <button id="reset-btn" class="icon-btn" type="button">
-        <span>🔄</span>
-        <span>重新設定</span>
-      </button>
     </div>
   </header>
 
@@ -993,11 +987,18 @@
 
       <div class="history-empty" id="history-empty">
         <div class="empty-emoji">🎀</div>
-        <p><strong>仲未有人抽獎呀！</strong><br />撳左邊「扭一扭」抽出第一位幸運兒啦～</p>
+        <p><strong>仲未有人抽獎呀！</strong><br />點擊上面扭蛋機抽出第一位幸運兒啦～</p>
       </div>
 
       <div class="history-grid" id="history-grid" style="display: none;"></div>
     </section>
+
+    <div style="display: flex; justify-content: center; padding-top: 4px;">
+      <button id="reset-btn" class="icon-btn" type="button">
+        <span>🔄</span>
+        <span>重新設定</span>
+      </button>
+    </div>
   </main>
 
   <!-- 1. Setup Modal (Ask how many numbers before starting) -->
